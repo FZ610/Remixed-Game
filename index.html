@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hop & Dodge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="heading">
+      <div class="eyebrow">A tiny one-button arcade game</div>
+      <h1>Hop <span>&</span> Dodge</h1>
+      <p>Flap through a playful parade of shapes.</p>
+    </header>
+
+    <section class="game-card" aria-label="Hop and Dodge game">
+      <div class="game-topline">
+        <span class="badge"><i></i> READY TO PLAY</span>
+        <span class="score-label">SCORE <strong id="score">0</strong></span>
+      </div>
+      <div class="stage-wrap">
+        <canvas id="game" width="800" height="520" aria-label="Game area"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <div class="mini-bird" aria-hidden="true"><b></b></div>
+            <p class="eyebrow" id="overlay-eyebrow">MEET PIP</p>
+            <h2 id="overlay-title">Ready, set, flap!</h2>
+            <p id="overlay-copy">Slip through the gaps. The obstacles change shape as you go.</p>
+            <button id="start-button" type="button">Start flapping <span>→</span></button>
+            <p class="hint">Tap / click / press <kbd>Space</kbd></p>
+          </div>
+        </div>
+      </div>
+      <footer class="game-footer">
+        <span><b>CONTROLS</b> Tap, click, or press Space to flap</span>
+        <span class="shape-key"><i class="shape-dot"></i> Shapes rotate as you play</span>
+      </footer>
+    </section>
+    <p class="note">A little original-shape experiment. No characters or artwork borrowed.</p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
