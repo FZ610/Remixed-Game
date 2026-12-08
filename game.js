@@ -34,7 +34,10 @@ function addObstacle(x) {
   obstacles.push({
     x, top: baseTop, baseTop, type, passed: false,
     phase: Math.random() * Math.PI * 2,
-    moveRate: 0.022 + (serial % 3) * 0.006
+    // Each shape gets its own readable movement pattern. Keep the hardest
+    // swings modest so every gap remains reachable with a well-timed flap.
+    moveRate: type === 'zigzag' ? 0.038 : type === 'orb' ? 0.027 : type === 'crown' ? 0.016 : 0.012,
+    moveRange: type === 'zigzag' ? 27 : type === 'orb' ? 31 : type === 'crown' ? 18 : 11
   });
 }
 function startGame() {
@@ -203,7 +206,13 @@ function update(dt) {
   if (bird.y + bird.r >= groundY || bird.y - bird.r <= 0) { endGame(); return; }
   for (const o of obstacles) {
     o.x -= speed * dt;
-    o.top = o.baseTop + Math.sin(frame * o.moveRate + o.phase) * movingRange;
+    const motion = frame * o.moveRate + o.phase;
+    // Zigzags snap between positions, orbs glide, crowns sweep slowly, and
+    // pill columns barely drift to give players a breather between patterns.
+    const offset = o.type === 'zigzag'
+      ? (2 / Math.PI) * Math.asin(Math.sin(motion)) * o.moveRange
+      : Math.sin(motion) * o.moveRange;
+    o.top = o.baseTop + offset;
     if (!o.passed && o.x + obstacleW < bird.x) { o.passed = true; score++; scoreEl.textContent = score; }
     if (collides(o)) { endGame(); return; }
   }
